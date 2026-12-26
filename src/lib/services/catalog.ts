@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+﻿import { and, eq, inArray } from "drizzle-orm";
 import { db } from "../db";
 import { dishes, restaurants, type Profile } from "../db/schema";
 import { checkDish } from "../guardrails/rules";
@@ -50,7 +50,7 @@ export async function searchRestaurants(profile: Profile, f: SearchFilters) {
         words.every((w) => d.name.toLowerCase().includes(w)) &&
         (!f.veg_only || d.vegType === "veg") &&
         d.price <= (f.max_price ?? Infinity) &&
-        d.spiceLevel >= (f.min_spice ?? 1) &&
+        d.spiceLevel >= (f.min_spice ?? 0) &&
         d.spiceLevel <= (f.max_spice ?? 5) &&
         d.prepMinutes + travel <= (f.max_eta_minutes ?? Infinity))
       .sort((a, b) => b.rating - a.rating);
@@ -88,3 +88,4 @@ export async function getMenu(profile: Profile, restaurantId: string, exclude: s
       .map((d) => ({ dish_id: d.id, name: clean(d.name), reasons: checkDish(d, rules).reasons })),
   };
 }
+
