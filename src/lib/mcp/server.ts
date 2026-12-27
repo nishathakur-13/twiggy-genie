@@ -47,6 +47,7 @@ export function buildServer(profile: Profile) {
     description: "Find open restaurants in the user's city with dishes that are safe for their diet and allergies.",
     inputSchema: z.object({
       query: z.string().optional().describe("Words that must appear in the dish name"),
+      restaurant_name: z.string().optional().describe("Part or all of a restaurant's name"),
       cuisine: z.string().optional(),
       veg_only: z.boolean().optional(),
       max_price: z.number().optional().describe("Highest price per dish in rupees"),

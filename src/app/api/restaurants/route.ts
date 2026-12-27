@@ -6,6 +6,7 @@ import { withUser } from "@/lib/session";
 const num = z.coerce.number().optional();
 const query = z.object({
   query: z.string().optional(),
+  restaurant_name: z.string().optional(),
   cuisine: z.string().optional(),
   veg_only: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
   max_price: num, min_rating: num, max_eta_minutes: num, min_spice: num, max_spice: num,

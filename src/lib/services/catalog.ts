@@ -23,7 +23,7 @@ const view = (d: Dish, travel: number) => ({
 });
 
 export type SearchFilters = {
-  query?: string; cuisine?: string; veg_only?: boolean; max_price?: number; min_rating?: number;
+  query?: string; restaurant_name?: string; cuisine?: string; veg_only?: boolean; max_price?: number; min_rating?: number;
   max_eta_minutes?: number; min_spice?: number; max_spice?: number;
   exclude_allergens?: string[]; limit?: number;
 };
@@ -32,7 +32,9 @@ export async function searchRestaurants(profile: Profile, f: SearchFilters) {
   const open = await db.select().from(restaurants)
     .where(and(eq(restaurants.city, profile.city), eq(restaurants.isOpen, true)));
   const cuisine = f.cuisine?.toLowerCase();
+  const name = f.restaurant_name?.trim().toLowerCase();
   const wanted = open.filter((r) =>
+    (!name || r.name.toLowerCase().includes(name)) &&
     (!cuisine || r.cuisine.toLowerCase().includes(cuisine)) && r.rating >= (f.min_rating ?? 0));
   if (!wanted.length) return { restaurants: [] };
 

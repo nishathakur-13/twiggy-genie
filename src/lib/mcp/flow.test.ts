@@ -68,6 +68,12 @@ describe("MCP ordering flow", () => {
     expect((await call("add_to_cart", { dish_id: "D4" })).error).toContain("closed");
   });
 
+  it("finds a restaurant by name", async () => {
+    const call = await connect(ids[0]);
+    expect((await call("search_restaurants", { restaurant_name: "ope" })).data.restaurants).toHaveLength(1);
+    expect((await call("search_restaurants", { restaurant_name: "Nowhere" })).data.restaurants).toHaveLength(0);
+  });
+
   it("needs a valid confirmation and a second yes above 2000", async () => {
     const call = await connect(ids[0]);
     const other = await connect(ids[1]);
