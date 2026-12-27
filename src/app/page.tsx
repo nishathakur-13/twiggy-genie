@@ -31,6 +31,9 @@ async function api(url: string, body?: unknown, method = body ? "POST" : "GET") 
   return data;
 }
 
+/** The chat shows plain text, so drop the Markdown marks the model sometimes adds. */
+const plain = (text: string) => text.replace(/\*\*|__|`|^#{1,6}\s+/gm, "");
+
 function readProfile(form: FormData) {
   return {
     diet: String(form.get("diet")),
@@ -300,7 +303,7 @@ function Genie({ profile, onProfile, onSignOut }: {
       refreshCart();
       if (speak) {
         const text = message.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ");
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(plain(text)));
       }
     },
   });
@@ -408,7 +411,7 @@ function Genie({ profile, onProfile, onSignOut }: {
                   if (part.type === "text") {
                     return (
                       <p key={i} className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${m.role === "user" ? "rounded-br-md bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md" : "rounded-bl-md bg-brand-50"}`}>
-                        {part.text}
+                        {plain(part.text)}
                       </p>
                     );
                   }

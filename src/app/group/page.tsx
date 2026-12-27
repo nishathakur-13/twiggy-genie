@@ -140,7 +140,7 @@ export default function GroupPage() {
           </section>
 
           {group.order_id ? (
-            <p className="pop rounded-2xl border-4 border-white bg-mango-300 p-4 text-center font-extrabold text-brand-900 shadow-lg">
+            <p className="rise rounded-2xl border-4 border-white bg-mango-300 p-4 text-center font-extrabold text-brand-900 shadow-lg">
               🎉 Group order placed! {group.is_host ? "Track it on the Genie page." : "The host can track it."}
             </p>
           ) : (
