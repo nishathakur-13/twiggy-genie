@@ -145,6 +145,19 @@ npm test       # guardrails, MCP flow, agent flow with a stand-in model
 npm run eval   # 25 sample intents with the real model; writes EVAL.md
 ```
 
+**Latest eval run** (25 sample intents, `gemini-3.5-flash-lite`):
+
+| Metric | Result |
+|---|---|
+| Task success | 22/25 |
+| Constraint violations | 0 |
+| Average tool calls | 3.4 |
+| Average time per task | 10.0 s |
+| Tokens (input / output) | 252,950 / 3,651 |
+| Cost | ₹0 (free tier) |
+
+This run was made before restaurant name search, group orders and "Near me" were added. [EVAL.md](EVAL.md) explains the three failures.
+
 📊 **Results:** [EVAL.md](EVAL.md)  |  🏗️ **Design:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
