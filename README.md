@@ -1,20 +1,24 @@
 <div align="center">
 
-# 🧞 Twiggy Genie
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff512f,50:ff6b35,100:f7b733&height=230&section=header&text=%F0%9F%A7%9E%20Twiggy%20Genie&fontSize=58&fontColor=ffffff&fontAlignY=36&desc=Your%20food%20wish%2C%20granted%20from%20any%20AI%20assistant&descSize=19&descAlignY=58&animation=fadeIn" width="100%" alt="Twiggy Genie: your food wish, granted from any AI assistant" />
 
-### Your food wish, granted from any AI assistant
+<a href="https://twiggy-genie-tau-sepia.vercel.app">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=900&color=FF6B35&center=true&vCenter=true&width=600&lines=%22Order+my+usual%22+%F0%9F%94%81;Search.+Add+to+cart.+Track.+%F0%9F%9B%92;Hinglish+requests+welcome+%F0%9F%87%AE%F0%9F%87%B3" alt="Order my usual. Search, add to cart, track. Hinglish requests welcome." />
+</a>
 
 Order food over **MCP** from your favourite AI assistant, or from Twiggy's own chat.
 
-[![Live App](https://img.shields.io/badge/🚀_Live_App-Visit-ff6b35?style=for-the-badge)](https://twiggy-genie-tau-sepia.vercel.app)
+<a href="https://twiggy-genie-tau-sepia.vercel.app"><img src="https://img.shields.io/badge/🚀_TRY_THE_LIVE_APP-ff6b35?style=for-the-badge" height="42" alt="Try the live app" /></a>
 
-![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-6f42c1?style=flat-square)
-![Node](https://img.shields.io/badge/Node-22.12%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Postgres](https://img.shields.io/badge/Postgres-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Gemini](https://img.shields.io/badge/Model-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel)
+<br/><br/>
 
-[Features](#-features) • [Quick Start](#-try-it-in-60-seconds) • [Tools](#-mcp-tools) • [REST API](#-rest-api) • [Run Locally](#-run-locally) • [Tests](#-tests-and-evals)
+![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-6f42c1?style=for-the-badge)
+![Node](https://img.shields.io/badge/Node-22.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Postgres](https://img.shields.io/badge/Postgres-Neon-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Gemini](https://img.shields.io/badge/Model-Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)
+
+**[✨ Features](#-features)** &nbsp;·&nbsp; **[⚡ Quick Start](#-try-it-in-60-seconds)** &nbsp;·&nbsp; **[🧰 Tools](#-mcp-tools)** &nbsp;·&nbsp; **[🌐 REST API](#-rest-api)** &nbsp;·&nbsp; **[💻 Run Locally](#-run-locally)** &nbsp;·&nbsp; **[🧪 Tests](#-tests-and-evals)**
 
 </div>
 
