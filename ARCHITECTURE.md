@@ -1,0 +1,57 @@
+# Architecture
+
+One Next.js app holds the web UI, REST API, MCP server and agent.
+
+```mermaid
+flowchart LR
+  UI[Genie web chat] --> Chat["/api/chat (agent)"]
+  Chat -->|MCP, in process| MCP[MCP tools]
+  Ext[Claude, Cursor, Inspector] -->|"/mcp + bearer token"| MCP
+  REST[REST API] --> S[Services and guardrails]
+  MCP --> S
+  S --> DB[(Neon Postgres)]
+```
+
+Genie and external assistants call the same MCP tools, and every path ends in the same services,
+so a safety rule cannot be skipped by choosing a different client.
+
+## Data model
+
+`users`, `profiles`, `api_tokens` (hash only), `restaurants`, `dishes`, `carts` (one per user),
+`cart_items`, `confirmations`, `orders`. The user id comes from the token or cookie, never from tool input.
+
+## Why the confirmation id lives in code
+
+A prompt can be ignored or overridden, so `place_order` checks in one database transaction that the id:
+belongs to this user, is unused, has not expired (5 minutes), and matches a hash of the current cart
+(dishes, quantities, prices). Diet, allergens, open status and city are checked again.
+Above ₹2,000 it also needs `confirm_high_value`.
+
+A valid id proves a preview happened, not that a person agreed. For Genie, `src/lib/agent/guards.ts`
+also requires that the preview was made in an earlier turn and that the latest message is a clear yes
+(two in a row above ₹2,000). External assistants are responsible for asking their own user.
+
+## Ask or act
+
+Genie asks one question only when there is nothing to search for or change
+("something nice", "make it two" with an empty cart). Otherwise it acts and shows a preview,
+which the user can correct before anything is ordered. This part is model judgement, measured by the evals.
+
+## Guardrails
+
+- One `checkDish` function filters search and menus and blocks cart, preview and order.
+- Allergens and spending or time limits said in chat are picked up in code and added to tool calls.
+- Restaurant descriptions are never returned by any tool. Names are cleaned and length-limited.
+
+## Order simulator
+
+Status is worked out from the time since the order was placed (30 seconds per stage),
+so no background worker is needed on serverless hosting.
+
+## Limitations
+
+- Delivery location is the city centre, and ETA assumes 25 km/h in a straight line.
+- Open or closed comes from `is_open`; `open_hours` is not enforced.
+- Chat phrases are matched with patterns, mainly English and simple Hinglish. Allergies in the profile are always enforced.
+- Chat history lives in the browser and is lost on reload.
+- No rate limiting on sign-up or the eval token route.

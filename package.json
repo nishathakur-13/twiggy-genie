@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval": "tsx --env-file=.env.local scripts/eval.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",

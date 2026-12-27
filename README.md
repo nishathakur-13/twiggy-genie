@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Twiggy Genie
 
-## Getting Started
+Order food from any AI assistant over MCP, or from Twiggy's own chat.
 
-First, run the development server:
+- **Live app:** ADD_YOUR_VERCEL_URL
+- **MCP endpoint:** ADD_YOUR_VERCEL_URL/mcp (Streamable HTTP, bearer token)
+
+## Get a test token
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+curl -X POST ADD_YOUR_VERCEL_URL/api/eval/token \
+  -H "Content-Type: application/json" \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This creates a fresh user with that profile and returns `{"token":"twg_..."}`.
+In MCP Inspector, add a Streamable HTTP server with the header `Authorization: Bearer <token>`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tools
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
 
-## Learn More
+## REST API
 
-To learn more about Next.js, take a look at the following resources:
+Signed in by session cookie, or the same bearer token.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Purpose |
+|---|---|
+| `POST /api/auth/signup`, `/login`, `/logout` | Accounts |
+| `GET, PUT /api/profile` | Address, diet, allergies, budget |
+| `GET /api/restaurants` | Search: `cuisine`, `query`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` |
+| `GET /api/restaurants/:id` | Menu |
+| `GET, POST /api/cart` | View and change the cart |
+| `POST /api/orders/preview` | Get a confirmation id |
+| `GET, POST /api/orders` | List or place orders |
+| `GET, DELETE /api/orders/:id` | Track or cancel |
+| `GET /api/orders/stream` | Live status (server-sent events) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+Streaming chat with a visible tool trace, live cart, live order status, recent-order memory ("my usual"),
+voice input and replies (browser dependent), and Hinglish requests.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Run locally
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Needs Node 22.12+ and a Postgres database on Neon.
+
+```bash
+npm install
+```
+
+Create `.env.local`:
+
+```
+DATABASE_URL=
+JWT_SECRET=
+GOOGLE_GENERATIVE_AI_API_KEY=
+MODEL_ID=gemini-3.5-flash-lite
+```
+
+```bash
+npx drizzle-kit push
+npx tsx --env-file=.env.local scripts/seed.ts
+npm run dev
+```
+
+## Tests and evals
+
+```bash
+npm test       # guardrails, MCP flow, agent flow with a stand-in model
+npm run eval   # 25 sample intents with the real model; writes EVAL.md
+```
+
+Results: see [EVAL.md](EVAL.md). Design: see [ARCHITECTURE.md](ARCHITECTURE.md).
