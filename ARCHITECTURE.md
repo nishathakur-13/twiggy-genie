@@ -51,6 +51,12 @@ Only the host can order. It uses the same kind of one-time confirmation id, tied
 so a change after the review forces a new review. Group orders are in the web app and REST API, not in MCP,
 which keeps the eight MCP tools and Genie unchanged.
 
+## Near me
+
+The browser asks permission for the device's position. It becomes the delivery point (nearest supported city,
+within 50 km), so search and ETA use it. The restaurants are dataset or demo data, not live shop listings.
+Saving the profile form moves the delivery point back to the city centre.
+
 ## Order simulator
 
 Status is worked out from the time since the order was placed (30 seconds per stage),
@@ -58,7 +64,7 @@ so no background worker is needed on serverless hosting.
 
 ## Limitations
 
-- Delivery location is the city centre, and ETA assumes 25 km/h in a straight line.
+- Delivery location is the city centre unless "Near me" is used, and ETA assumes 25 km/h in a straight line.
 - Open or closed comes from `is_open`; `open_hours` is not enforced.
 - Chat phrases are matched with patterns, mainly English and simple Hinglish. Allergies in the profile are always enforced.
 - Chat history lives in the browser and is lost on reload.

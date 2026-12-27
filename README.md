@@ -104,6 +104,7 @@ Authorization: Bearer <token>
 | `GET, POST /api/orders` | List or place orders |
 | `GET, DELETE /api/orders/:id` | Track or cancel |
 | `GET /api/orders/stream` | Live status (server-sent events) |
+| `POST /api/nearby` | Use device location as delivery point; list closest restaurants |
 | `POST /api/group`, `GET /api/group/:code` | Start and view a group order |
 | `POST /api/group/:code/items`, `/preview`, `/place` | Add dishes, review, place (host only) |
 

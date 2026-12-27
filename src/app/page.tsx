@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import Link from "next/link";
+import { NearMe } from "./near-me";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { STATES } from "@/lib/cities";
 
@@ -463,6 +464,8 @@ function Genie({ profile, onProfile, onSignOut }: {
         </section>
 
         <aside className="space-y-4 lg:min-h-0 lg:overflow-y-auto">
+          <NearMe<Profile> onMoved={onProfile} onCartChanged={refreshCart} onAsk={send} />
+
           <div className={card}>
             <h2 className="font-bold">🛒 Your cart</h2>
             {!cart && <p className="mt-2 text-sm text-stone-500">Nothing here yet. Ask Genie for a dish.</p>}
@@ -493,7 +496,7 @@ function Genie({ profile, onProfile, onSignOut }: {
             </div>
             <details className="mt-3">
               <summary className="cursor-pointer text-sm font-medium text-brand-700">Edit profile</summary>
-              <form onSubmit={saveProfile} className="mt-3 space-y-3">
+              <form key={profile.city} onSubmit={saveProfile} className="mt-3 space-y-3">
                 <ProfileFields value={profile} />
                 <button className={`${button} w-full`}>Save</button>
               </form>
