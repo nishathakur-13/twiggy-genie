@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { STATES } from "@/lib/cities";
 
 type Profile = { diet: string; allergens: string[]; city: string; address: string; budget: number };
 type Cart = {
@@ -15,7 +16,6 @@ const labelStyle = "block text-xs font-semibold text-stone-600";
 const button = "rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 active:scale-95 disabled:opacity-40";
 const ghost = "rounded-lg px-2.5 py-1 font-medium text-stone-600 hover:bg-stone-100";
 const card = "rounded-3xl border border-brand-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg";
-const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 const DIET_LABELS: Record<string, string> = { veg: "Vegetarian", jain: "Jain", eggetarian: "Eggetarian", nonveg: "Non-vegetarian" };
 
 async function api(url: string, body?: unknown, method = body ? "POST" : "GET") {
@@ -98,6 +98,30 @@ function Confetti() {
   );
 }
 
+/** Pick a state first; the city list then shows only that state's places. */
+function StateAndCity({ city }: { city: string }) {
+  const [picked, setPicked] = useState(() => ({
+    state: Object.keys(STATES).find((s) => city in STATES[s]) ?? "Uttarakhand",
+    city,
+  }));
+  return (
+    <>
+      <label className={labelStyle}>State
+        <select value={picked.state} className={field}
+          onChange={(e) => setPicked({ state: e.target.value, city: Object.keys(STATES[e.target.value])[0] })}>
+          {Object.keys(STATES).map((s) => <option key={s}>{s}</option>)}
+        </select>
+      </label>
+      <label className={`${labelStyle} col-span-2`}>City / district
+        <select name="city" value={picked.city} className={field}
+          onChange={(e) => setPicked({ ...picked, city: e.target.value })}>
+          {Object.keys(STATES[picked.state]).map((c) => <option key={c}>{c}</option>)}
+        </select>
+      </label>
+    </>
+  );
+}
+
 function ProfileFields({ value }: { value?: Profile }) {
   return (
     <div className="grid grid-cols-2 gap-3">
@@ -109,11 +133,7 @@ function ProfileFields({ value }: { value?: Profile }) {
           <option value="nonveg">Non-vegetarian</option>
         </select>
       </label>
-      <label className={labelStyle}>City
-        <select name="city" defaultValue={value?.city ?? "Bengaluru"} className={field}>
-          {CITIES.map((c) => <option key={c}>{c}</option>)}
-        </select>
-      </label>
+      <StateAndCity city={value?.city ?? "Dehradun"} />
       <label className={`${labelStyle} col-span-2`}>Allergies (comma separated)
         <input name="allergens" defaultValue={value?.allergens.join(", ")} placeholder="peanut, dairy" className={field} />
       </label>
@@ -167,7 +187,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
             <li>✅ Always shows a preview before ordering</li>
           </ul>
         </div>
-        <p className="text-sm text-brand-300">Bengaluru · Mumbai · Delhi · Hyderabad · Chennai · Pune</p>
+        <p className="text-sm text-brand-300">All states and union territories of India</p>
       </section>
 
       <section className="flex items-center justify-center p-5">

@@ -61,6 +61,7 @@ MODEL_ID=gemini-3.5-flash-lite
 ```bash
 npx drizzle-kit push
 npx tsx --env-file=.env.local scripts/seed.ts
+npx tsx --env-file=.env.local scripts/add-cities.ts  # demo data for the other cities
 npm run dev
 ```
 
@@ -72,3 +73,7 @@ npm run eval   # 25 sample intents with the real model; writes EVAL.md
 ```
 
 Results: see [EVAL.md](EVAL.md). Design: see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Cities
+
+The contest dataset covers Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune. I added main cities from every other state and union territory. Their restaurants and dishes are demo data copied from the Bengaluru set, not real restaurants in those places.
