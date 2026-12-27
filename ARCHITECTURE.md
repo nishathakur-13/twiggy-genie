@@ -18,7 +18,7 @@ so a safety rule cannot be skipped by choosing a different client.
 ## Data model
 
 `users`, `profiles`, `api_tokens` (hash only), `restaurants`, `dishes`, `carts` (one per user),
-`cart_items`, `confirmations`, `orders`. The user id comes from the token or cookie, never from tool input.
+`cart_items`, `confirmations`, `orders`, `group_orders`, `group_items`. The user id comes from the token or cookie, never from tool input.
 
 ## Why the confirmation id lives in code
 
@@ -42,6 +42,14 @@ which the user can correct before anything is ordered. This part is model judgem
 - One `checkDish` function filters search and menus and blocks cart, preview and order.
 - Allergens and spending or time limits said in chat are picked up in code and added to tool calls.
 - Restaurant descriptions are never returned by any tool. Names are cleaned and length-limited.
+
+## Group orders
+
+The host picks a restaurant and shares a random code. Each person adds dishes while signed in to their own
+account, so each dish is checked against that person's diet and allergies, when added and again when ordering.
+Only the host can order. It uses the same kind of one-time confirmation id, tied to a hash of everyone's items,
+so a change after the review forces a new review. Group orders are in the web app and REST API, not in MCP,
+which keeps the eight MCP tools and Genie unchanged.
 
 ## Order simulator
 

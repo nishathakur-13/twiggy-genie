@@ -1,6 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { STATES } from "@/lib/cities";
 
@@ -362,6 +363,7 @@ function Genie({ profile, onProfile, onSignOut }: {
           <Logo />
           <div className="flex items-center gap-2 text-sm">
             <span className="hidden rounded-full bg-stone-100 px-3 py-1 text-stone-600 sm:inline">📍 {profile.city}</span>
+            <Link href="/group" className={ghost}>👥 Group order</Link>
             <button onClick={() => api("/api/auth/logout", {}).then(onSignOut)} className={ghost}>Log out</button>
           </div>
         </div>

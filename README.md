@@ -31,6 +31,7 @@ Order food over **MCP** from your favourite AI assistant, or from Twiggy's own c
 | 💬 **Streaming chat** with a visible tool trace | 🛒 **Live cart** |
 | 📡 **Live order status** | 🔁 **Order memory** ("my usual") |
 | 🎙️ **Voice input and replies** (browser dependent) | 🇮🇳 **Hinglish** requests |
+| 👥 **Group orders** with an invite link and bill split | 🛡️ Each person's diet and allergies checked |
 
 ## 🔄 How an order flows
 
@@ -103,6 +104,8 @@ Authorization: Bearer <token>
 | `GET, POST /api/orders` | List or place orders |
 | `GET, DELETE /api/orders/:id` | Track or cancel |
 | `GET /api/orders/stream` | Live status (server-sent events) |
+| `POST /api/group`, `GET /api/group/:code` | Start and view a group order |
+| `POST /api/group/:code/items`, `/preview`, `/place` | Add dishes, review, place (host only) |
 
 ## 💻 Run Locally
 

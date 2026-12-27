@@ -87,3 +87,19 @@ export const orders = pgTable("orders", {
   cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
 });
 export type Profile = typeof profiles.$inferSelect;
+
+// Group orders: one host, one restaurant, everyone adds dishes under their own account.
+export const groupOrders = pgTable("group_orders", {
+  code: text("code").primaryKey(), // random, shared as a link
+  hostId: uuid("host_id").notNull().references(() => users.id),
+  restaurantId: text("restaurant_id").notNull().references(() => restaurants.id),
+  orderId: uuid("order_id").references(() => orders.id), // set once, when the host places it
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const groupItems = pgTable("group_items", {
+  code: text("code").notNull().references(() => groupOrders.code, { onDelete: "cascade" }),
+  userId: uuid("user_id").notNull().references(() => users.id),
+  dishId: text("dish_id").notNull().references(() => dishes.id),
+  quantity: integer("quantity").notNull(),
+}, (t) => [primaryKey({ columns: [t.code, t.userId, t.dishId] })]);
