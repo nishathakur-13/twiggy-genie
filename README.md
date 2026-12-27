@@ -1,11 +1,55 @@
-# Twiggy Genie
+<div align="center">
 
-Order food from any AI assistant over MCP, or from Twiggy's own chat.
+# 🧞 Twiggy Genie
 
-- **Live app:** https://twiggy-genie-tau-sepia.vercel.app
-- **MCP endpoint:** https://twiggy-genie-tau-sepia.vercel.app/mcp (Streamable HTTP, bearer token)
+### Your food wish, granted from any AI assistant
 
-## Get a test token
+Order food over **MCP** from your favourite AI assistant, or from Twiggy's own chat.
+
+[![Live App](https://img.shields.io/badge/🚀_Live_App-Visit-ff6b35?style=for-the-badge)](https://twiggy-genie-tau-sepia.vercel.app)
+
+![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-6f42c1?style=flat-square)
+![Node](https://img.shields.io/badge/Node-22.12%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Postgres](https://img.shields.io/badge/Postgres-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Gemini](https://img.shields.io/badge/Model-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel)
+
+[Features](#-features) • [Quick Start](#-try-it-in-60-seconds) • [Tools](#-mcp-tools) • [REST API](#-rest-api) • [Run Locally](#-run-locally) • [Tests](#-tests-and-evals)
+
+</div>
+
+---
+
+## ✨ Features
+
+| | |
+|---|---|
+| 💬 **Streaming chat** with a visible tool trace | 🛒 **Live cart** |
+| 📡 **Live order status** | 🔁 **Order memory** ("my usual") |
+| 🎙️ **Voice input and replies** (browser dependent) | 🇮🇳 **Hinglish** requests |
+
+## 🔄 How an order flows
+
+```mermaid
+flowchart LR
+    A[🔍 search_restaurants] --> B[📖 get_menu]
+    B --> C[➕ add_to_cart]
+    C --> D[🛒 view_cart]
+    D --> E[🧾 preview_order]
+    E --> F[✅ place_order]
+    F --> G[📍 track_order]
+    F --> H[❌ cancel_order]
+```
+
+## ⚡ Try it in 60 seconds
+
+| | |
+|---|---|
+| 🌐 **Live app** | https://twiggy-genie-tau-sepia.vercel.app |
+| 🔌 **MCP endpoint** | `https://twiggy-genie-tau-sepia.vercel.app/mcp` |
+| 🔐 **Transport / Auth** | Streamable HTTP, bearer token |
+
+**1. Get a test token**
 
 ```bash
 curl -X POST https://twiggy-genie-tau-sepia.vercel.app/api/eval/token \
@@ -13,16 +57,36 @@ curl -X POST https://twiggy-genie-tau-sepia.vercel.app/api/eval/token \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-This creates a fresh user with that profile and returns `{"token":"twg_..."}`.
-In MCP Inspector, add a Streamable HTTP server with the header `Authorization: Bearer <token>`.
+This creates a fresh user with that profile and returns:
 
-## Tools
+```json
+{ "token": "twg_..." }
+```
 
-`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+**2. Connect with MCP Inspector**
 
-## REST API
+Add a **Streamable HTTP** server with this header:
 
-Signed in by session cookie, or the same bearer token.
+```
+Authorization: Bearer <token>
+```
+
+## 🧰 MCP Tools
+
+| Tool | What it's for |
+|---|---|
+| `search_restaurants` | Find restaurants |
+| `get_menu` | Browse a menu |
+| `add_to_cart` | Add items |
+| `view_cart` | Check the cart |
+| `preview_order` | Review before ordering |
+| `place_order` | Place the order |
+| `track_order` | Follow its status |
+| `cancel_order` | Cancel it |
+
+## 🌐 REST API
+
+> 🔑 Sign in with a **session cookie** or the same **bearer token**.
 
 | Route | Purpose |
 |---|---|
@@ -36,27 +100,26 @@ Signed in by session cookie, or the same bearer token.
 | `GET, DELETE /api/orders/:id` | Track or cancel |
 | `GET /api/orders/stream` | Live status (server-sent events) |
 
-## Features
+## 💻 Run Locally
 
-Streaming chat with a visible tool trace, live cart, live order status, recent-order memory ("my usual"),
-voice input and replies (browser dependent), and Hinglish requests.
+**Prerequisites:** Node 22.12+ and a Postgres database on [Neon](https://neon.tech).
 
-## Run locally
-
-Needs Node 22.12+ and a Postgres database on Neon.
+**1. Install**
 
 ```bash
 npm install
 ```
 
-Create `.env.local`:
+**2. Create `.env.local`**
 
-```
+```env
 DATABASE_URL=
 JWT_SECRET=
 GOOGLE_GENERATIVE_AI_API_KEY=
 MODEL_ID=gemini-3.5-flash-lite
 ```
+
+**3. Set up the database and start**
 
 ```bash
 npx drizzle-kit push
@@ -64,11 +127,19 @@ npx tsx --env-file=.env.local scripts/seed.ts
 npm run dev
 ```
 
-## Tests and evals
+## 🧪 Tests and Evals
 
 ```bash
 npm test       # guardrails, MCP flow, agent flow with a stand-in model
 npm run eval   # 25 sample intents with the real model; writes EVAL.md
 ```
 
-Results: see [EVAL.md](EVAL.md). Design: see [ARCHITECTURE.md](ARCHITECTURE.md).
+📊 **Results:** [EVAL.md](EVAL.md)  |  🏗️ **Design:** [ARCHITECTURE.md](ARCHITECTURE.md)
+
+---
+
+<div align="center">
+
+**Made with 🍕 and a little genie magic**
+
+</div>
