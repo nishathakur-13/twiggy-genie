@@ -2,13 +2,13 @@
 
 Order food from any AI assistant over MCP, or from Twiggy's own chat.
 
-- **Live app:** ADD_YOUR_VERCEL_URL
-- **MCP endpoint:** ADD_YOUR_VERCEL_URL/mcp (Streamable HTTP, bearer token)
+- **Live app:** https://twiggy-genie-tau-sepia.vercel.app
+- **MCP endpoint:** https://twiggy-genie-tau-sepia.vercel.app/mcp (Streamable HTTP, bearer token)
 
 ## Get a test token
 
 ```bash
-curl -X POST ADD_YOUR_VERCEL_URL/api/eval/token \
+curl -X POST https://twiggy-genie-tau-sepia.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
