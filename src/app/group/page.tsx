@@ -200,7 +200,9 @@ export default function GroupPage() {
                 )}
                 <button disabled={busy || (current.requires_high_value_confirmation && !secondYes)} className={`${button} mt-2 w-full`}
                   onClick={() => run(async () => {
-                    await api(`/api/group/${code}/place`, { confirmation_id: current.confirmation_id, confirm_high_value: secondYes });
+                    // After any failure the old review is dropped, so the host can review again.
+                    await api(`/api/group/${code}/place`, { confirmation_id: current.confirmation_id, confirm_high_value: secondYes })
+                      .catch((e) => { setPreview(null); refresh(); throw e; });
                     refresh();
                   })}>
                   ✓ Confirm and place order
